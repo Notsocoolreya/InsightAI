@@ -1,0 +1,126 @@
+
+<script>
+(() => {
+    // Prevent duplicate listeners during Streamlit reruns.
+    if (window.__insightSparkleInstalled) return;
+    window.__insightSparkleInstalled = true;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    const colors = [
+        "#7C3AED",
+        "#A78BFA",
+        "#C4B5FD",
+        "#818CF8",
+        "#DDD6FE"
+    ];
+
+    let lastTime = 0;
+    let lastX = null;
+    let lastY = null;
+    let activeParticles = 0;
+
+    function createSparkle(x, y) {
+        if (activeParticles >= 45) return;
+
+        const sparkle = document.createElement("span");
+
+        const color = colors[
+            Math.floor(Math.random() * colors.length)
+        ];
+
+        const size = 4 + Math.random() * 6;
+
+        const offsetX = (Math.random() - 0.5) * 35;
+        const offsetY = (Math.random() - 0.5) * 35;
+
+        sparkle.textContent =
+            Math.random() > 0.5 ? "✦" : "·";
+
+        Object.assign(sparkle.style, {
+            position: "fixed",
+            left: `${x}px`,
+            top: `${y}px`,
+            fontSize: `${size}px`,
+            lineHeight: "1",
+            color: color,
+            textShadow: `0 0 6px ${color},
+                         0 0 12px ${color}`,
+            pointerEvents: "none",
+            userSelect: "none",
+            zIndex: "2147483647"
+        });
+
+        sparkle.setAttribute("aria-hidden", "true");
+
+        document.body.appendChild(sparkle);
+        activeParticles++;
+
+        const animation = sparkle.animate(
+            [
+                {
+                    transform:
+                        "translate(-50%, -50%) scale(1)",
+                    opacity: 0.95
+                },
+                {
+                    transform:
+                        `translate(${offsetX}px, ${offsetY}px)
+                         rotate(100deg) scale(0.1)`,
+                    opacity: 0
+                }
+            ],
+            {
+                duration: 500 + Math.random() * 250,
+                easing: "ease-out",
+                fill: "forwards"
+            }
+        );
+
+        function cleanup() {
+            sparkle.remove();
+            activeParticles--;
+        }
+
+        animation.onfinish = cleanup;
+        animation.oncancel = cleanup;
+    }
+
+    document.addEventListener("pointermove", (event) => {
+        if (reducedMotion.matches) return;
+        if (event.pointerType !== "mouse") return;
+
+        const now = performance.now();
+
+        if (now - lastTime < 25) return;
+
+        if (
+            lastX !== null &&
+            Math.hypot(
+                event.clientX - lastX,
+                event.clientY - lastY
+            ) < 5
+        ) return;
+
+        lastTime = now;
+        lastX = event.clientX;
+        lastY = event.clientY;
+
+        createSparkle(
+            event.clientX,
+            event.clientY
+        );
+
+        if (Math.random() > 0.5) {
+            createSparkle(
+                event.clientX + 5,
+                event.clientY + 5
+            );
+        }
+
+    }, { passive: true });
+
+})();
+</script>
