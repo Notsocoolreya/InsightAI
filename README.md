@@ -6,9 +6,16 @@ InsightAI is an interactive analytics workspace that transforms uploaded tabular
 
 Built with Python and Streamlit, the application brings eight analytical workspaces together in a unified Royal Lavender & Indigo interface.
 
-## Live application
 
-Deployment pending. The public application link will be added after deployment.
+## 🚀 Live Application
+
+[![Launch InsightAI](https://img.shields.io/badge/Launch-InsightAI-7C3AED?style=for-the-badge&logo=streamlit&logoColor=white)](https://insightai-by-shreya.streamlit.app/)
+
+**Live Demo:** https://insightai-by-shreya.streamlit.app/
+
+Explore InsightAI by uploading your own CSV or Excel dataset and accessing interactive analytics, data cleaning, business intelligence, SQL queries, AI-powered insights, and predictive forecasting.
+
+> For demonstration purposes, use public or synthetic datasets. AI-generated insights should be independently verified.
 
 ## Features
 
